@@ -1,0 +1,10 @@
+{
+  "name": "Tekaški dnevnik 2027",
+  "short_name": "Tekaški dnevnik",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101b2d",
+  "description": "Osebni dnevnik teka in treningov"
+}

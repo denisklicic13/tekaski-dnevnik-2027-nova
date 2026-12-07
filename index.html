@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d"><meta name="description" content="Tekaški dnevnik 2027">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Tekaški dnevnik 2027</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2941;--line:#293a55;--text:#eef4ff;--muted:#9fb0c9;--green:#9be15d;--blue:#72c7ff;--red:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d32,#08101d 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:20px 16px 14px;max-width:980px;margin:auto}header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:23px;margin:0;letter-spacing:-.5px}h1 span{color:var(--green)}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+select,input,textarea,button{font:inherit}select,input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0d1829;color:var(--text);outline:none}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+main{max-width:980px;margin:auto;padding:0 14px 100px}.profilebar{display:flex;gap:8px;margin:8px 0 14px}.profilebar button,.nav button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:10px 12px}.profilebar button.active,.nav button.active{background:#263b57;color:var(--green);border-color:#52734b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat,.panel{background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:17px;padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:6px}.stat em{font-size:12px;color:var(--green);font-style:normal}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}.nav button{font-size:13px;padding:11px 5px}
+.panel{margin:12px 0}.panel h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary{width:100%;background:var(--green);color:#142016;border:0;border-radius:13px;padding:13px;font-weight:750;margin-top:14px}
+button.secondary{background:#20324d;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+button.danger{background:#42252d;color:#ffd9d9;border:1px solid #77404b;border-radius:11px;padding:9px}
+.item{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px}.item:first-of-type{border-top:0}.item b{display:block}.item small{color:var(--muted)}
+.hidden{display:none!important}.hint{background:#172b36;border:1px solid #34564b;border-radius:12px;padding:12px;color:#cfe9d7;font-size:13px;line-height:1.45}
+footer{text-align:center;color:#72839c;font-size:11px;padding:24px}.pill{font-size:11px;color:var(--green);border:1px solid #52734b;padding:4px 8px;border-radius:20px}
+#map{height:260px;border-radius:14px;background:#14243a;overflow:hidden}canvas{max-width:100%}
+@media(min-width:700px){.nav{grid-template-columns:repeat(6,1fr)}.cards{gap:14px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><h1>🏃 Tekaški <span>dnevnik 2027</span></h1><div class="sub" id="tagline">Tvoja pot. Tvoj napredek. Vsak kilometer šteje.</div></div><span class="pill">NOVA RAZLIČICA</span></div></header>
+<main>
+<div class="profilebar"><button class="active" data-profile="0">Profil 1</button><button data-profile="1">Profil 2</button><div style="flex:1"></div><select id="lang" style="width:118px;padding:8px"><option value="sl">🇸🇮 SL</option><option value="bs">🇧🇦 BS</option><option value="en">🇬🇧 EN</option></select></div>
+<section id="dashboard">
+<div class="cards"><div class="stat"><small id="s-dist">Kilometri</small><strong id="totalKm">0,0</strong><em>km skupaj</em></div><div class="stat"><small id="s-runs">Teki</small><strong id="totalRuns">0</strong><em id="s-sessions">treningov</em></div><div class="stat"><small id="s-time">Čas teka</small><strong id="totalTime">0 h</strong><em>ure in minute</em></div></div>
+<div class="panel"><h2 id="welcome">Dobrodošel v svojem dnevniku</h2><p class="muted" id="welcomeText">Zabeleži tek, trening moči ali raztezanje. Podatki se shranjujejo v tem telefonu.</p><div class="hint">💡 <b>Namig:</b> redno izvozi varnostno kopijo, da ohraniš svoje zapise ob menjavi telefona.</div></div>
+<div class="panel"><h2 id="recentTitle">Zadnje aktivnosti</h2><div id="recent" class="muted">Za zdaj še ni vnosov.</div></div>
+</section>
+<nav class="nav">
+<button class="active" data-tab="dashboard">🏠 Pregled</button><button data-tab="run">🏃 Dodaj tek</button><button data-tab="strength">💪 Moč</button><button data-tab="history">📚 Zgodovina</button><button data-tab="maptab">🗺️ Zemljevid</button><button data-tab="backup">💾 Podatki</button>
+</nav>
+<section id="run" class="hidden"><div class="panel"><h2>🏃 Zabeleži tek</h2><div class="grid2"><div><label>Datum</label><input id="rdate" type="date"></div><div><label>Vrsta teka</label><select id="rtype"><option>Lahek tek</option><option>Dolgi tek</option><option>Tempo tek</option><option>Intervali</option><option>Tekma</option><option>Regeneracijski tek</option></select></div><div><label>Razdalja (km)</label><input id="rdist" type="number" step=".01" min="0" placeholder="npr. 8.5"></div><div><label>Čas (minute)</label><input id="rmins" type="number" step="1" min="0" placeholder="npr. 48"></div><div><label>Povprečni utrip (bpm)</label><input id="rhr" type="number" min="0" placeholder="neobvezno"></div><div><label>Počutje</label><select id="rfeel"><option>Odlično</option><option>Dobro</option><option>Srednje</option><option>Težko</option></select></div></div><label>Koleno / opombe</label><textarea id="rnotes" rows="2" placeholder="Kako si se počutil?"></textarea><button class="primary" id="saveRun">Shrani tek</button></div></section>
+<section id="strength" class="hidden"><div class="panel"><h2>💪 Trening moči in raztezanje</h2><div class="grid2"><div><label>Datum</label><input id="sdate" type="date"></div><div><label>Vrsta treninga</label><select id="stype"><option>Moč – noge in stabilnost</option><option>Moč – celo telo</option><option>Elastika in stepper</option><option>Jedro in ravnotežje</option><option>Raztezanje / mobilnost</option><option>Regeneracija</option></select></div><div><label>Trajanje (minute)</label><input id="smins" type="number" min="1" placeholder="npr. 30"></div><div><label>Zahtevnost</label><select id="sfeel"><option>Lahko</option><option>Srednje</option><option>Težko</option></select></div></div><label>Vaje in opombe</label><textarea id="snotes" rows="3" placeholder="Zapiši opravljene vaje ..."></textarea><button class="primary" id="saveStrength">Shrani trening</button></div><div class="hint">Pri bolečini, otekanju ali občutku nestabilnosti kolena prekini vajo, ki povzroča težave.</div></section>
+<section id="history" class="hidden"><div class="panel"><h2>📚 Zgodovina aktivnosti</h2><div id="historyList" class="muted">Ni še aktivnosti.</div></div></section>
+<section id="maptab" class="hidden"><div class="panel"><h2>🗺️ Tvoje tekaške poti</h2><p class="muted">Uvozi GPX ali TCX datoteko iz ure. Zemljevid poti potrebuje internetno povezavo.</p><label>Datoteka GPX / TCX</label><input id="trackFile" type="file" accept=".gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml"><div id="map" style="margin-top:12px;display:flex;align-items:center;justify-content:center;color:#9fb0c9;text-align:center;padding:20px">Ko uvoziš GPS datoteko, se bo tukaj prikazala pot (če je zemljevid na voljo).</div><div id="trackInfo" class="muted" style="margin-top:10px"></div></div><div class="hint">Uvoz poti ne pomeni samodejne sinhronizacije z uro. Za zdaj izvozi GPX/TCX iz aplikacije ure in ga naloži sem.</div></section>
+<section id="backup" class="hidden"><div class="panel"><h2>💾 Varnostna kopija</h2><p class="muted">Vsak profil ima ločene zapise. Datoteko lahko shraniš in jo pozneje uvoziš.</p><button class="primary" id="exportBtn">Izvozi varnostno kopijo (.json)</button><label>Uvozi varnostno kopijo</label><input id="importFile" type="file" accept=".json,application/json"><p id="backupMsg" class="muted"></p></div><div class="panel"><h2>O aplikaciji</h2><p class="muted">Podatki so shranjeni lokalno v brskalniku na tej napravi. Brez računa in brez samodejnega prenosa med napravami.</p><button class="danger" id="clearBtn">Izbriši podatke tega profila</button></div></section>
+<footer>»Cesta me vodi, vztrajnost je moja moč!«<br>Podatki ostanejo na tvoji napravi.</footer>
+</main>
+<script>
+const KEY='tekaskiDnevnik2027_new_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"profiles":[{"runs":[],"sessions":[]},{"runs":[],"sessions":[]}],"active":0,"lang":"sl"}');
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+const $=id=>document.getElementById(id);
+const today=new Date().toISOString().slice(0,10);['rdate','sdate'].forEach(x=>$(x).value=today);
+const words={sl:{tag:'Tvoja pot. Tvoj napredek. Vsak kilometer šteje.',runs:'Teki',dist:'Kilometri',time:'Čas teka',welcome:'Dobrodošel v svojem dnevniku',empty:'Za zdaj še ni vnosov.',save:'Shrani tek'},bs:{tag:'Tvoj put. Tvoj napredak. Svaki kilometar je važan.',runs:'Trčanja',dist:'Kilometri',time:'Vrijeme trčanja',welcome:'Dobrodošao u svoj dnevnik',empty:'Još nema unosa.',save:'Sačuvaj trčanje'},en:{tag:'Your journey. Your progress. Every kilometre counts.',runs:'Runs',dist:'Kilometres',time:'Run time',welcome:'Welcome to your training diary',empty:'No entries yet.',save:'Save run'}};
+function profile(){return state.profiles[state.active]}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pace(km,min){if(!km||!min)return '—';let sec=Math.round(min/km*60);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'/km'}
+function all(){return [...profile().runs.map(x=>({...x,kind:'run'})),...profile().sessions.map(x=>({...x,kind:'session'}))].sort((a,b)=>b.date.localeCompare(a.date))}
+function render(){
+let p=profile(),w=words[state.lang]||words.sl; $('tagline').textContent=w.tag;$('s-dist').textContent=w.dist;$('s-runs').textContent=w.runs;$('s-time').textContent=w.time;$('welcome').textContent=w.welcome;
+let km=p.runs.reduce((a,x)=>a+Number(x.dist||0),0),mins=p.runs.reduce((a,x)=>a+Number(x.mins||0),0);
+$('totalKm').textContent=km.toFixed(1).replace('.',',');$('totalRuns').textContent=p.runs.length;$('totalTime').textContent=Math.floor(mins/60)+' h '+mins%60+' min';$('s-sessions').textContent=p.sessions.length+' treningov';
+$('recent').innerHTML=all().slice(0,4).map(itemHTML).join('')||w.empty;
+$('historyList').innerHTML=all().map(itemHTML).join('')||w.empty;
+document.querySelectorAll('[data-profile]').forEach(b=>b.classList.toggle('active',Number(b.dataset.profile)===state.active));
+$('lang').value=state.lang;
+}
+function itemHTML(x){return `<div class="item"><div><b>${x.kind==='run'?'🏃':'💪'} ${esc(x.type)}</b><small>${esc(x.date)} · ${x.kind==='run'?Number(x.dist).toFixed(2)+' km · '+pace(x.dist,x.mins):esc(x.mins)+' min'} ${x.notes?'· '+esc(x.notes):''}</small></div><button class="danger" onclick="removeItem('${x.kind}','${x.id}')">✕</button></div>`}
+window.removeItem=(kind,id)=>{let k=kind==='run'?'runs':'sessions';profile()[k]=profile()[k].filter(x=>x.id!==id);save()};
+document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{state.active=Number(b.dataset.profile);save()});
+$('lang').onchange=e=>{state.lang=e.target.value;save()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['dashboard','run','strength','history','maptab','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
+$('saveRun').onclick=()=>{let dist=Number($('rdist').value),mins=Number($('rmins').value);if(!dist||!mins||dist<0||mins<0){alert('Vnesi veljavno razdaljo in čas.');return}profile().runs.push({id:crypto.randomUUID(),date:$('rdate').value||today,type:$('rtype').value,dist,mins,hr:$('rhr').value,feel:$('rfeel').value,notes:$('rnotes').value});['rdist','rmins','rhr','rnotes'].forEach(x=>$(x).value='');save();alert('Tek je shranjen.')};
+$('saveStrength').onclick=()=>{let mins=Number($('smins').value);if(!mins||mins<1){alert('Vnesi trajanje treninga.');return}profile().sessions.push({id:crypto.randomUUID(),date:$('sdate').value||today,type:$('stype').value,mins,feel:$('sfeel').value,notes:$('snotes').value});$('smins').value='';$('snotes').value='';save();alert('Trening je shranjen.')};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tekaski-dnevnik-2027-varnostna-kopija.json';a.click();URL.revokeObjectURL(a.href);};
+$('importFile').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!data.profiles||!Array.isArray(data.profiles)||data.profiles.length!==2)throw 0;if(!confirm('Uvoz bo zamenjal trenutne podatke. Nadaljujem?'))return;state=data;save();$('backupMsg').textContent='Varnostna kopija je uvožena.'}catch(err){$('backupMsg').textContent='Datoteke ni bilo mogoče uvoziti.'}};
+$('clearBtn').onclick=()=>{if(confirm('Res želiš izbrisati vse podatke tega profila? Tega ni mogoče razveljaviti.')){profile().runs=[];profile().sessions=[];save()}};
+$('trackFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;let txt=await f.text(),xml=new DOMParser().parseFromString(txt,'text/xml'),pts=[...xml.querySelectorAll('trkpt')].map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]);if(!pts.length)pts=[...xml.querySelectorAll('Trackpoint')].map(p=>{let a=p.querySelector('LatitudeDegrees'),b=p.querySelector('LongitudeDegrees');return a&&b?[+a.textContent,+b.textContent]:null}).filter(Boolean);if(!pts.length){$('trackInfo').textContent='V datoteki ni bilo najdenih GPS koordinat.';return}window.trackPoints=pts;$('trackInfo').textContent=`Uvoženih GPS točk: ${pts.length}. Za prikaz zemljevida potrebuješ internetno povezavo.`;$('map').textContent=`Pot je uvožena (${pts.length} GPS točk). Prikaz zemljevida bo dodan, ko je na voljo spletna povezava.`};
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
